@@ -1,0 +1,21 @@
+# Python / editor
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+tmp/
+AGENTS.md
+
+# FLAME official files and generated payloads are license-bound and large.
+models/FLAME2023/*
+!models/
+!models/FLAME2023/
+!models/FLAME2023/.gitkeep
+*.pkl
+*.pickle
+*.npz
+viewers/flame/public/flame_data.json
+
+# Local capture scratch files. Keep curated assets under assets/.
+assets/animations/frames/

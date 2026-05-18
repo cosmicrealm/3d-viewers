@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FLAME Parameter Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="panel">
+        <header>
+          <h1>FLAME Browser</h1>
+          <p id="modelMeta">Loading FLAME data...</p>
+        </header>
+
+        <section class="toolbar" aria-label="View mode">
+          <button id="solidBtn" class="active" type="button" title="Solid shaded mesh">Solid</button>
+          <button id="wireBtn" type="button" title="Show mesh topology">Wire</button>
+          <button id="regionBtn" type="button" title="Color semantic FLAME masks">Regions</button>
+          <button id="resetBtn" type="button" title="Reset all parameters">Reset</button>
+        </section>
+
+        <details class="group" open>
+          <summary>Pose</summary>
+          <div id="poseControls" class="groupBody"></div>
+        </details>
+
+        <details class="group">
+          <summary>Shape PCA</summary>
+          <div id="shapeControls" class="groupBody"></div>
+        </details>
+
+        <details class="group">
+          <summary>Expression PCA</summary>
+          <div id="exprControls" class="groupBody"></div>
+        </details>
+      </aside>
+
+      <section class="viewer">
+        <canvas id="scene"></canvas>
+        <div class="hud">
+          <strong id="modeLabel">Solid mesh</strong>
+          <span>Drag to rotate, scroll to zoom. Toggle Wire/Regions to inspect topology and masks.</span>
+        </div>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
