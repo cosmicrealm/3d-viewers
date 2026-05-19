@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parametric Model Browser</title>
+    <link rel="stylesheet" href="./styles.css?v=parametric-lbs-1" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="panel">
+        <header>
+          <h1>Parametric Models</h1>
+          <p id="modelMeta">Loading model data...</p>
+        </header>
+
+        <section class="switcher" aria-label="Asset">
+          <a id="bodyLink" href="?data=smplx_data.json">SMPL-X Body</a>
+          <a id="suprLink" href="?data=supr_data.json">SUPR Body</a>
+          <a id="handLink" href="?data=mano_data.json">MANO Hand</a>
+        </section>
+
+        <section class="toolbar" aria-label="View mode">
+          <button id="studyBtn" class="active" type="button">Study</button>
+          <button id="solidBtn" type="button">Mesh</button>
+          <button id="wireBtn" type="button">Wire</button>
+          <button id="regionBtn" type="button">Regions</button>
+          <button id="jointBtn" type="button">Joints</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </section>
+
+        <details class="group" open>
+          <summary>Pose</summary>
+          <div id="poseGroups" class="groupBody"></div>
+        </details>
+
+        <details class="group">
+          <summary>Shape PCA</summary>
+          <div id="shapeControls" class="groupBody"></div>
+        </details>
+
+        <details id="exprDetails" class="group">
+          <summary>Expression PCA</summary>
+          <div id="exprControls" class="groupBody"></div>
+        </details>
+      </aside>
+
+      <section class="viewer">
+        <canvas id="scene"></canvas>
+        <div id="labelLayer" class="labelLayer" aria-hidden="true"></div>
+        <div class="hud">
+          <strong id="modeLabel">Study view</strong>
+          <span id="modeHelp">Mesh, wire topology, joint centers, and skeleton are shown together for model inspection.</span>
+        </div>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js?v=parametric-lbs-3"></script>
+  </body>
+</html>

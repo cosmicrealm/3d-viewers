@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GaussianAvatars Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <aside class="panel">
+        <header>
+          <h1>GaussianAvatars</h1>
+          <p id="modelMeta">Loading GaussianAvatar data...</p>
+        </header>
+
+        <section class="toolbar" aria-label="Color mode">
+          <button id="rgbBtn" class="active" type="button">RGB</button>
+          <button id="bindingBtn" type="button">Binding</button>
+          <button id="opacityBtn" type="button">Opacity</button>
+          <button id="scaleBtn" type="button">Scale</button>
+        </section>
+
+        <section class="preset-row" aria-label="View presets">
+          <button id="appearancePresetBtn" class="active" type="button">Appearance</button>
+          <button id="structurePresetBtn" type="button">Structure</button>
+          <button id="motionPresetBtn" type="button">Motion</button>
+        </section>
+
+        <section class="group">
+          <h2>Point View</h2>
+          <div class="check-row">
+            <label><input id="showSplats" type="checkbox" checked /> splats</label>
+            <label><input id="showMesh" type="checkbox" checked /> FLAME mesh</label>
+            <label><input id="showWire" type="checkbox" /> wire</label>
+          </div>
+          <button id="resetViewBtn" class="wide-button" type="button">Reset view</button>
+          <label class="control">
+            <span>splat size</span>
+            <input id="pointSize" type="range" min="1" max="8" step="0.2" value="3.2" />
+            <output>3.2</output>
+          </label>
+          <label class="control">
+            <span>mesh opacity</span>
+            <input id="meshOpacity" type="range" min="0" max="0.6" step="0.01" value="0.40" />
+            <output>0.40</output>
+          </label>
+        </section>
+
+        <section class="group">
+          <h2>Motion Preview</h2>
+          <label class="control wide">
+            <span>timestep</span>
+            <input id="timestep" type="range" min="0" max="0" step="1" value="0" />
+            <output>0</output>
+          </label>
+          <div class="motion-row">
+            <button id="playBtn" type="button" aria-pressed="false">Play</button>
+            <label class="control compact">
+              <span>fps</span>
+              <input id="playbackFps" type="range" min="1" max="30" step="1" value="18" />
+              <output>18</output>
+            </label>
+          </div>
+          <select id="metricSelect" aria-label="Timeline metric">
+            <option value="expr_norm">expression norm</option>
+            <option value="jaw_norm">jaw norm</option>
+            <option value="eyes_norm">eyes norm</option>
+            <option value="neck_norm">neck norm</option>
+            <option value="head_rotation_norm">head rotation norm</option>
+            <option value="translation_norm">translation norm</option>
+          </select>
+          <canvas id="chart" width="320" height="120"></canvas>
+        </section>
+
+        <section class="group">
+          <h2>Stats</h2>
+          <dl id="stats"></dl>
+        </section>
+      </aside>
+
+      <section class="viewer">
+        <canvas id="scene"></canvas>
+        <div class="hud">
+          <strong id="modeLabel">RGB color</strong>
+          <span id="modeHelp">Drag to rotate, scroll to zoom. Play follows the FLAME timestep sequence and moves bound Gaussians with the animated FLAME faces.</span>
+        </div>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js?v=simple-webgl-14-bound-points"></script>
+  </body>
+</html>

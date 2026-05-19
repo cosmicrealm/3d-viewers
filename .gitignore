@@ -9,13 +9,28 @@ AGENTS.md
 
 # FLAME official files and generated payloads are license-bound and large.
 models/FLAME2023/*
+models/SMPLX/*
+models/MANO/*
+models/SUPR/*
 !models/
 !models/FLAME2023/
 !models/FLAME2023/.gitkeep
+!models/SMPLX/
+!models/SMPLX/.gitkeep
+!models/MANO/
+!models/MANO/.gitkeep
+!models/SUPR/
+!models/SUPR/.gitkeep
 *.pkl
 *.pickle
 *.npz
 viewers/flame/public/flame_data.json
+viewers/gaussian-avatars/public/gaussian_avatar_data.json
+viewers/parametric-models/public/*_local.json
 
 # Local capture scratch files. Keep curated assets under assets/.
 assets/animations/frames/
+assets/screenshots/gaussian-avatars-browser.png
+assets/screenshots/parametric-body-browser.png
+assets/screenshots/parametric-hand-browser.png
+assets/screenshots/supr-browser.png
