@@ -19,6 +19,7 @@
 
 ```text
 viewers/
+  gnm-head/
   flame/
   parametric-models/
   gaussian-avatars/
@@ -36,6 +37,90 @@ python -m pip install -r requirements.txt
 ```
 
 浏览器 UI 是静态网页。前端使用 Three.js CDN，第一次打开页面需要能访问 Three.js package。
+
+## GNM Head
+
+### 预览
+
+![GNM Head 浏览器演示动图](assets/animations/gnm-browser-demo.gif)
+
+这段 16 秒预览沿用 FLAME demo 的连续参数驱动方式：从 neutral 开始，依次平滑
+展示眼区形变与眼球关节视线、下半脸局部形变、张口时的牙齿 identity 变化、
+舌头伸展，再连续回到 neutral；整个循环没有随机参数跳变。
+
+GNM Head 是 Google GNM 生态当前正式发布的模型。这个独立模块在静态浏览器
+中执行完整的 v3.0 几何路径：17,821 顶点、17,662 个 canonical quads、253 维
+identity、383 维 expression、4-joint LBS、眼球/牙齿/牙龈/舌头内部结构、
+20 个面部区域、68 landmarks 和官方语义采样器。
+
+### 文件
+
+```text
+viewers/gnm-head/
+  export_gnm_web.py
+  data/head_sparse_68.txt
+  public/
+    assets/gnm_head_web.bin
+    assets/gnm_samplers_web.bin
+    demo-timeline.js
+    index.html
+    main.js
+    model.js
+    semantic-sampler.js
+    styles.css
+```
+
+### 运行
+
+```bash
+python -m http.server 8769 -d viewers/gnm-head/public
+```
+
+打开 `http://127.0.0.1:8769`。固定素材入口：
+
+```text
+http://127.0.0.1:8769/?mode=anatomy
+http://127.0.0.1:8769/?demo=1
+```
+
+`?demo=1` 是确定性的 16 秒特征循环。眼睛、牙齿/牙龈和舌头阶段使用
+`Anatomy` 材质保持内部结构可读；下半脸阶段会短暂切到 `Face Regions`，直观
+标出 `lower_face` expression basis 的作用范围。
+
+### 控件
+
+- `Sample`：gender × ethnicity 条件身份采样、variation、随机混合、20 类
+  expression 和 neutral reset。页面会明确提示官方人群标签的表示边界。
+- `Identity`：完整 253 个 `head / eyes / teeth` 分量，默认只创建前几项，
+  其余按需展开。
+- `Expression`：完整 383 个 `left eye / right eye / lower face / tongue /
+  pupils` 分量。
+- `Pose`：neck、head、左右眼四关节 axis-angle 和 translation。
+- `Inspect`：`Solid / Quad Wire / Anatomy / Face Regions / Skeleton /
+  Landmarks`，并支持六个解剖部件独立显隐。
+- `Demo`：对眼睛、下半脸、牙齿和舌头相关参数做缓入缓出的连续插值，并加入
+  小幅眼球 pose 与相机偏航；每个循环严格回到 neutral。
+
+### 模型和浏览器资产
+
+原始模型只保存在被 Git 忽略的 `models/GNM/gnm_head.npz`。本次直接复用了
+远程 OralGS 已有的固定来源模型，没有重复下载。`gnm_head_web.bin` 是确定性
+逐分量 int8 导出，`gnm_samplers_web.bin` 是固定版本的 XR Blocks 资产；两个
+浏览器 binary 都纳入 Git。精确 commit、hash、Apache-2.0 attribution、参数
+公式、导出方法、验证证据以及 GNM 与 FLAME 的关键差异见
+[GNM Head 中文专项文档](docs/gnm-head-browser.zh-CN.md)。
+
+### 学习顺序
+
+1. 先用 `Solid` 看完整表面，再切到 `Quad Wire` 看没有三角化对角线的真实
+   canonical quad edges。
+2. 用 `Anatomy` 和部件开关依次隔离 skin、左右眼、上下牙齿/牙龈和 tongue。
+3. 调局部 expression 之前，先用 `Face Regions` 理解 20 个区域。
+4. identity 按 head → eyes → teeth，expression 按左右眼区 → lower face →
+   tongue → pupils 的顺序学习。
+5. 用 `Skeleton` 检查 4-joint hierarchy，并注意 GNM v3.0 没有 jaw joint。
+6. 最后用 `Landmarks` 和语义采样观察 identity、expression、pose 组合后的
+   绑定结果。
 
 ## FLAME
 

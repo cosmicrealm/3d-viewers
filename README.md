@@ -19,6 +19,7 @@ Use each viewer in two passes:
 
 ```text
 viewers/
+  gnm-head/
   flame/
   parametric-models/
   gaussian-avatars/
@@ -36,6 +37,94 @@ python -m pip install -r requirements.txt
 ```
 
 The browser UI is a static web app. It loads Three.js from a CDN, so the first page load needs network access to the Three.js package.
+
+## GNM Head
+
+### Preview
+
+![GNM Head browser demo](assets/animations/gnm-browser-demo.gif)
+
+The 16-second preview follows the same continuous-control approach as the
+FLAME demo. It eases from neutral through eye-region deformation and eye-joint
+gaze, localized lower-face motion, mouth opening with teeth identity changes,
+and tongue extension, then returns smoothly to neutral without random jumps.
+
+GNM Head is the currently released model in Google's GNM ecosystem. This
+module runs its complete v3.0 geometry path in a static browser viewer: 17,821
+vertices, 17,662 canonical quads, 253 identity components, 383 expression
+components, four-joint LBS, internal eyes/teeth/gums/tongue geometry, 20 face
+regions, 68 landmarks, and the released semantic samplers.
+
+### Files
+
+```text
+viewers/gnm-head/
+  export_gnm_web.py
+  data/head_sparse_68.txt
+  public/
+    assets/gnm_head_web.bin
+    assets/gnm_samplers_web.bin
+    demo-timeline.js
+    index.html
+    main.js
+    model.js
+    semantic-sampler.js
+    styles.css
+```
+
+### Run
+
+```bash
+python -m http.server 8769 -d viewers/gnm-head/public
+```
+
+Open `http://127.0.0.1:8769`. Capture URLs:
+
+```text
+http://127.0.0.1:8769/?mode=anatomy
+http://127.0.0.1:8769/?demo=1
+```
+
+`?demo=1` is a deterministic 16-second feature loop. Anatomy materials keep
+the eyes, teeth/gums, and tongue readable, while the lower-face phase briefly
+switches to `Face Regions` to show where that expression basis acts.
+
+### Controls
+
+- `Sample`: gender × ethnicity identity conditioning, variation, random
+  mixing, 20 expression classes, and neutral resets. The page explicitly notes
+  the representation limits of the released demographic labels.
+- `Identity`: all 253 `head / eyes / teeth` components, expanded on demand.
+- `Expression`: all 383 `left eye / right eye / lower face / tongue / pupils`
+  components, expanded on demand.
+- `Pose`: axis-angle controls for neck, head, and both eyes, plus translation.
+- `Inspect`: `Solid / Quad Wire / Anatomy / Face Regions / Skeleton /
+  Landmarks`, with six independently visible anatomical components.
+- `Demo`: eased eye, lower-face, teeth, and tongue parameter curves with a
+  small coordinated eye pose and camera yaw; the loop resets exactly to neutral.
+
+### Model and browser assets
+
+The original model stays local and ignored at `models/GNM/gnm_head.npz`. The
+pinned source file was reused from the existing remote OralGS checkout rather
+than downloaded again. `gnm_head_web.bin` is a deterministic int8-per-component
+export and `gnm_samplers_web.bin` is the pinned XR Blocks asset. Both browser
+binaries are tracked; exact commits, hashes, Apache-2.0 attribution, equations,
+export commands, validation, and the GNM/FLAME comparison are documented in
+[docs/gnm-head-browser.md](docs/gnm-head-browser.md).
+
+### Learning order
+
+1. Read the complete surface in `Solid`, then switch to `Quad Wire` to inspect
+   the real canonical quad edges without triangulation diagonals.
+2. Use `Anatomy` and the component toggles to isolate skin, both eyes, dental
+   geometry, and tongue.
+3. Use `Face Regions` before changing the localized expression groups.
+4. Compare identity groups in the order head → eyes → teeth, then expression
+   groups in the order eye regions → lower face → tongue → pupils.
+5. Inspect the four-joint hierarchy in `Skeleton`; GNM v3.0 has no jaw joint.
+6. Finish with `Landmarks` and semantic sampling to inspect combined identity,
+   expression, and pose behavior.
 
 ## FLAME
 

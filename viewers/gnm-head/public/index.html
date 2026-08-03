@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15191c" />
+    <title>GNM Head Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=gnm-atlas-1" />
+  </head>
+  <body>
+    <div id="loading" class="loading" role="status" aria-live="polite">
+      <div class="loadingMark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p id="loadingLabel">Reading GNM Head atlas…</p>
+      <div class="loadingTrack"><div id="loadingBar"></div></div>
+    </div>
+
+    <main class="app">
+      <aside class="panel">
+        <header class="masthead">
+          <div class="eyebrow"><span>Google GNM</span><span>v3.0 / Head</span></div>
+          <h1>Anthropometric<br /><em>Head Atlas</em></h1>
+          <p id="modelMeta">17,821 vertices · loading model contract</p>
+        </header>
+
+        <nav class="tabs" aria-label="GNM controls">
+          <button class="tab active" type="button" data-tab="sample">Sample</button>
+          <button class="tab" type="button" data-tab="identity">Identity</button>
+          <button class="tab" type="button" data-tab="expression">Expression</button>
+          <button class="tab" type="button" data-tab="pose">Pose</button>
+          <button class="tab" type="button" data-tab="inspect">Inspect</button>
+        </nav>
+
+        <div class="panelPages">
+          <section id="samplePanel" class="panelPage active" data-page="sample">
+            <div class="sectionHeading"><span>01</span><h2>Semantic identity</h2></div>
+            <div class="selectGrid">
+              <label>Gender<select id="genderSelect"><option value="blend">Mixed</option></select></label>
+              <label>Ethnicity<select id="ethnicitySelect"><option value="blend">Mixed</option></select></label>
+            </div>
+            <label class="wideControl">
+              <span>Variation</span><output id="variationValue">0.85</output>
+              <input id="variationInput" type="range" min="0" max="1.8" step="0.05" value="0.85" />
+            </label>
+            <div class="buttonRow">
+              <button id="newIdentityBtn" class="primary" type="button">New identity</button>
+              <button id="randomIdentityBtn" type="button">Random mix</button>
+              <button id="neutralIdentityBtn" type="button">Template</button>
+            </div>
+
+            <div class="sectionHeading second"><span>02</span><h2>Semantic expression</h2></div>
+            <div id="expressionChips" class="chips" aria-label="Expression classes"></div>
+            <div class="buttonRow">
+              <button id="randomExpressionBtn" class="primary" type="button">Random blend</button>
+              <button id="neutralExpressionBtn" type="button">Neutral</button>
+            </div>
+
+            <aside class="limitsNote">
+              <strong>Representation limits</strong>
+              <p>
+                The official training data uses binary gender labels and four broad demographic groups.
+                These controls describe the released sampler, not the full range of human identity.
+              </p>
+            </aside>
+          </section>
+
+          <section id="identityPanel" class="panelPage" data-page="identity">
+            <div class="sectionHeading"><span>03</span><h2>Identity basis</h2></div>
+            <p class="intro">253 components: head 170 · eyes 3 · teeth 80. Typical coefficient range ±3σ.</p>
+            <div id="identityGroups" class="parameterGroups"></div>
+          </section>
+
+          <section id="expressionPanel" class="panelPage" data-page="expression">
+            <div class="sectionHeading"><span>04</span><h2>Expression basis</h2></div>
+            <p class="intro">383 localized components. Mouth motion lives in lower-face bases; GNM v3.0 has no jaw joint.</p>
+            <div id="expressionGroups" class="parameterGroups"></div>
+          </section>
+
+          <section id="posePanel" class="panelPage" data-page="pose">
+            <div class="sectionHeading"><span>05</span><h2>Four-joint rig</h2></div>
+            <p class="intro">Axis-angle rotations drive neck → head → left/right eye through linear blend skinning.</p>
+            <div id="poseControls" class="parameterGroups"></div>
+            <div class="buttonRow"><button id="neutralPoseBtn" type="button">Reset pose</button></div>
+          </section>
+
+          <section id="inspectPanel" class="panelPage" data-page="inspect">
+            <div class="sectionHeading"><span>06</span><h2>Structural inspection</h2></div>
+            <div class="modeGrid" aria-label="View mode">
+              <button type="button" class="mode active" data-mode="solid">Solid</button>
+              <button type="button" class="mode" data-mode="wire">Quad Wire</button>
+              <button type="button" class="mode" data-mode="anatomy">Anatomy</button>
+              <button type="button" class="mode" data-mode="regions">Face Regions</button>
+              <button type="button" class="mode" data-mode="skeleton">Skeleton</button>
+              <button type="button" class="mode" data-mode="landmarks">Landmarks</button>
+            </div>
+
+            <h3>Mesh components</h3>
+            <div class="componentList">
+              <label><input type="checkbox" checked data-component="skin" /><i class="skin"></i>Skin</label>
+              <label><input type="checkbox" checked data-component="left_eye" /><i class="leftEye"></i>Left eye</label>
+              <label><input type="checkbox" checked data-component="right_eye" /><i class="rightEye"></i>Right eye</label>
+              <label><input type="checkbox" checked data-component="upper_teeth_and_gums" /><i class="upperTeeth"></i>Upper teeth + gums</label>
+              <label><input type="checkbox" checked data-component="lower_teeth_and_gums" /><i class="lowerTeeth"></i>Lower teeth + gums</label>
+              <label><input type="checkbox" checked data-component="tongue" /><i class="tongue"></i>Tongue</label>
+            </div>
+
+            <dl class="modelFacts">
+              <div><dt>Topology</dt><dd>17,662 quads / 35,324 tris</dd></div>
+              <div><dt>Parameters</dt><dd>253 identity / 383 expression</dd></div>
+              <div><dt>Anatomy</dt><dd>skin · eyes · teeth · tongue</dd></div>
+              <div><dt>Browser basis</dt><dd>int8 / per-component scale</dd></div>
+            </dl>
+            <div class="buttonRow"><button id="resetAllBtn" class="primary" type="button">Reset complete model</button></div>
+          </section>
+        </div>
+
+        <footer>
+          <span id="statusText">Preparing atlas</span>
+          <a href="https://github.com/google/GNM" target="_blank" rel="noreferrer">Official source ↗</a>
+        </footer>
+      </aside>
+
+      <section class="viewer" aria-label="GNM Head 3D viewer">
+        <canvas id="scene"></canvas>
+        <div class="axisMark" aria-hidden="true"><span>Y</span><i></i><span>X</span></div>
+        <div class="specimenTag">
+          <span>SPECIMEN</span><strong>GNM–H / 03</strong><small>fixed topology · parametric anatomy</small>
+        </div>
+        <div class="hud">
+          <span id="modeIndex">VIEW 01 / 06</span>
+          <strong id="modeLabel">Solid geometry</strong>
+          <p id="modeHelp">Read the complete outer surface before isolating internal structures.</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js?v=gnm-atlas-2"></script>
+  </body>
+</html>

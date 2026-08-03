@@ -12,6 +12,7 @@ models/FLAME2023/*
 models/SMPLX/*
 models/MANO/*
 models/SUPR/*
+models/GNM/*
 !models/
 !models/FLAME2023/
 !models/FLAME2023/.gitkeep
@@ -21,6 +22,8 @@ models/SUPR/*
 !models/MANO/.gitkeep
 !models/SUPR/
 !models/SUPR/.gitkeep
+!models/GNM/
+!models/GNM/.gitkeep
 *.pkl
 *.pickle
 *.npz
